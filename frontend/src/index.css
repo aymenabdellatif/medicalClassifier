@@ -1,0 +1,132 @@
+:root {
+  --bg:          #0a0e1a;
+  --bg2:         #0f1628;
+  --bg3:         #151e35;
+  --surface:     #1a2540;
+  --surface2:    #1f2d4a;
+  --border:      #2a3a5c;
+  --border2:     #3a4f70;
+
+  --cyan:        #00e5ff;
+  --cyan-dim:    #00b8cc;
+  --cyan-glow:   rgba(0, 229, 255, 0.15);
+  --green:       #00e676;
+  --green-dim:   #00c853;
+  --green-glow:  rgba(0, 230, 118, 0.15);
+  --orange:      #ff9800;
+  --orange-dim:  #f57c00;
+  --orange-glow: rgba(255, 152, 0, 0.15);
+  --red:         #ff5252;
+
+  --text:        #e8edf5;
+  --text2:       #8fa3c8;
+  --text3:       #4a6080;
+
+  --font-display: 'Syne', sans-serif;
+  --font-mono:    'Space Mono', monospace;
+  --font-body:    'DM Sans', sans-serif;
+
+  --radius:      12px;
+  --radius-sm:   8px;
+  --transition:  0.2s ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+/* Utilities */
+.mono { font-family: var(--font-mono); }
+.text-cyan   { color: var(--cyan); }
+.text-green  { color: var(--green); }
+.text-orange { color: var(--orange); }
+.text-muted  { color: var(--text2); }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.badge-normal {
+  background: var(--green-glow);
+  border: 1px solid var(--green-dim);
+  color: var(--green);
+}
+.badge-verifier {
+  background: var(--orange-glow);
+  border: 1px solid var(--orange-dim);
+  color: var(--orange);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition);
+  text-decoration: none;
+}
+.btn-primary {
+  background: var(--cyan);
+  color: #000;
+}
+.btn-primary:hover { background: var(--cyan-dim); transform: translateY(-1px); }
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border2);
+  color: var(--text2);
+}
+.btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+
+/* Animations */
+@keyframes pulse-ring {
+  0%   { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2);   opacity: 0; }
+}
+@keyframes scan-line {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.fade-up { animation: fade-up 0.4s ease both; }

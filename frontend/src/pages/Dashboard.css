@@ -1,0 +1,127 @@
+.dashboard-page { max-width: 1100px; }
+
+.page-header { margin-bottom: 2rem; }
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text2);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+/* ── KPI Grid ────────────────────────────────────── */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+@media (max-width: 800px) { .kpi-grid { grid-template-columns: 1fr 1fr; } }
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.kpi-green  { border-color: var(--green-dim); background: var(--green-glow); }
+.kpi-orange { border-color: var(--orange-dim); background: var(--orange-glow); }
+
+.kpi-label { font-size: 0.7rem; color: var(--text3); letter-spacing: 0.1em; text-transform: uppercase; }
+.kpi-value { font-family: var(--font-display); font-size: 2.2rem; font-weight: 800; line-height: 1; }
+.kpi-sub   { font-size: 0.75rem; color: var(--text2); }
+
+/* ── Dash grid ───────────────────────────────────── */
+.dash-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media (max-width: 800px) { .dash-grid { grid-template-columns: 1fr; } }
+
+/* ── Donut ───────────────────────────────────────── */
+.donut-wrap {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+.donut-svg { width: 120px; height: 120px; flex-shrink: 0; transform: rotate(-90deg); }
+.donut-legend { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text2);
+}
+.legend-item strong { margin-left: auto; font-size: 1rem; color: var(--text); }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── Validations ─────────────────────────────────── */
+.val-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.25rem; }
+.val-row  { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; }
+.val-label { width: 85px; flex-shrink: 0; color: var(--text2); }
+.val-track {
+  flex: 1;
+  height: 6px;
+  background: var(--bg3);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.val-fill { height: 100%; border-radius: 3px; transition: width 0.8s ease; }
+.val-num  { width: 24px; text-align: right; color: var(--text2); }
+
+.conf-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+  gap: 4px;
+}
+
+/* ── Recent ──────────────────────────────────────── */
+.recent-card { grid-column: span 2; }
+.recent-list { display: flex; flex-direction: column; gap: 8px; }
+.recent-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  background: var(--bg3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+.recent-icon { color: var(--border2); font-size: 1rem; flex-shrink: 0; }
+.recent-info { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.recent-file { font-size: 0.8rem; color: var(--text); }
+.recent-region { font-size: 0.75rem; color: var(--text3); }
+
+/* ── Régions ─────────────────────────────────────── */
+.region-list { display: flex; flex-direction: column; gap: 8px; }
+.region-row  { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; }
+.region-name { width: 80px; flex-shrink: 0; color: var(--text2); }
+.region-track {
+  flex: 1;
+  height: 6px;
+  background: var(--bg3);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.region-fill { height: 100%; background: var(--cyan-dim); border-radius: 3px; transition: width 0.8s ease; }
+.region-num  { width: 20px; text-align: right; color: var(--text2); }
+
+.error-box {
+  padding: 10px 14px;
+  background: rgba(255, 82, 82, 0.1);
+  border: 1px solid var(--red);
+  border-radius: var(--radius-sm);
+  color: var(--red);
+  font-size: 0.875rem;
+}
